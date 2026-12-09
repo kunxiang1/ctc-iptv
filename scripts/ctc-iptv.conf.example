@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# ctc-iptv 路由器端配置（shell 格式）
+# 复制为 /root/iptv/ctc-iptv.conf，填好后 chmod 600
+# ---------------------------------------------------------------------------
+
+# ---- 账号（3DES 密钥就是这里的密码）----
+CTC_USER_ID="YOUR_USER_ID"
+CTC_PASSWORD="YOUR_PASSWORD"
+
+# ---- 设备身份 ----
+# 账号会被绑定到最近一次成功认证的设备；换设备后要抓新的 STBID
+CTC_STBID="YOUR_STBID"
+CTC_MAC="YOUR_LOGIC_MAC"
+CTC_STB_TYPE="rzdITV"
+CTC_STB_VER="3.0.1.7"
+
+# ---- EPG ----
+# 想要组播(igmp) 用 115.153.227.232
+# 115.153.207.103 只给 RTSP 单播
+CTC_EPG_HOST="115.153.227.232"
+CTC_EPG_PORT="8282"
+CTC_AREA_ID="YOUR_AREA_ID"
+CTC_USER_GROUP="YOUR_USER_GROUP"
+CTC_TEMPLATE="gd4kformal2"
+
+# ---- 网络 ----
+# IPTV 独立 PPPoE 会话的接口名；走普通宽带就留空
+CTC_INTERFACE="pppoe-iptvwan"
+
+# ---- 输出 ----
+CTC_OUT_DIR="/root/iptv"
+# m3u 输出位置（如果要通过 http 访问，放 /www 下）
+CTC_M3U="/www/iptv.m3u"
+# msd_lite / udpxy 的地址（组播转 HTTP）
+CTC_PROXY_BASE="http://127.0.0.1:7088"
+CTC_LOG="/var/log/ctc-iptv.log"

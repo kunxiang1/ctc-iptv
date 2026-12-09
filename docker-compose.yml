@@ -1,0 +1,38 @@
+# 方式一：跑一次，拿到频道表和 m3u
+#
+#   docker compose run --rm ctc-iptv all
+#
+# 需要先在当前目录放好 config.toml
+
+services:
+  ctc-iptv:
+    build: .
+    image: ctc-iptv:latest
+    container_name: ctc-iptv
+    volumes:
+      - ./:/data
+    # IPTV 是独立 PPPoE 会话时，容器需要走宿主机的网络
+    # （宿主机已经 ifup 了 pppoe-iptvwan）
+    network_mode: host
+    environment:
+      # 也可以用环境变量覆盖 config.toml 里的值
+      # CTC_USER_ID: "1234567890123"
+      # CTC_PASSWORD: "xxxxxx"
+      TZ: Asia/Shanghai
+    command: ["all", "--mode", "proxy", "--proxy", "http://127.0.0.1:7088"]
+
+  # 方式二：常驻保活（每 6 小时重新认证 + 刷新 m3u）
+  #
+  #   docker compose up -d keepalive
+  keepalive:
+    build: .
+    image: ctc-iptv:latest
+    container_name: ctc-iptv-keepalive
+    volumes:
+      - ./:/data
+    network_mode: host
+    environment:
+      TZ: Asia/Shanghai
+    command: ["keepalive", "--interval", "21600",
+              "--mode", "proxy", "--proxy", "http://127.0.0.1:7088"]
+    restart: unless-stopped

@@ -1,0 +1,33 @@
+# 本地配置（含账号密码，绝不提交）
+config.toml
+*.local.toml
+
+# 产物
+iptv.m3u
+epg.xml
+channels.json
+channels.tsv
+*.raw.txt
+*.pcap
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 日志
+*.log

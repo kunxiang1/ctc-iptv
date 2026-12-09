@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# ctc-iptv 配置模板
+# 复制为 config.toml 后填写你自己的值，config.toml 已在 .gitignore 里
+# ---------------------------------------------------------------------------
+
+[account]
+# ITV 宽带账号。两种形式都试过：
+#   纯 UserID（你可以在机顶盒/光猫上找到，通常是 13 位数字）
+#   带 @itv 后缀的 PPPoE 账号形式
+user_id = "YOUR_USER_ID"
+
+# 登录密码。注意：这里就是 3DES 的密钥来源！
+# 算法：密码用 '0' 右补齐到 24 字节，作为 DES-EDE3 的 key
+password = "YOUR_PASSWORD"
+
+
+[device]
+# 机顶盒/软终端身份。认证时要和它一致，否则服务器返回 ERROR_ID=04。
+#
+# ★ 重点：账号会被「绑定」到最近一次成功认证的设备上。
+#   - 原厂机顶盒：STBID 通常是 32 位十六进制（硬件自带）
+#   - 软终端 App：STBID = 固定前缀 + 逻辑MAC（去掉冒号）
+#   换设备登录后，旧 STBID 就会失效（报 30007「机顶盒验证失败」）。
+#
+# 怎么拿：
+#   1. 机顶盒抓包 → ValidAuthenticationHWCTC.jsp 的 POST body 里有 STBID 和 mac
+#   2. 或者从固件/系统属性里读
+stbid = "YOUR_STBID"
+
+# 逻辑 MAC（软终端设备是 99:99:xx:xx:xx:xx 这种由服务器分配的虚拟 MAC）
+mac = "YOUR_LOGIC_MAC"
+
+# 有些部署要区分 STBType，按抓包里的值填
+stb_type = "rzdITV"
+stb_version = "3.0.1.7"
+
+
+[epg]
+# EPG 服务器。★ 不同服务器给的东西可能不一样：
+#   115.153.227.232  → 组播(igmp) + 单播
+#   115.153.207.103  → 只有 RTSP 单播（软终端专用）
+# 想要组播地址就用前者。
+host = "115.153.227.232"
+port = 8282
+
+# 地区编号（抓包里的 areaId）
+area_id = "YOUR_AREA_ID"
+
+# 用户分组（抓包里的 userGroupId）
+user_group_id = "YOUR_USER_GROUP"
+
+# 页面模板目录（抓包里的 templateName）
+template = "gd4kformal2"
+
+user_agent = "rzdITV-3.0.1.7"
+
+
+[network]
+# 从哪个接口发请求。IPTV 是独立 PPPoE 会话时必须填（例如 pppoe-iptvwan），
+# 需要 root 权限才能绑定接口。
+# 为空则走系统默认路由。
+interface = ""
+
+# 单次请求超时（秒）
+timeout = 30
+
+
+[output]
+m3u = "iptv.m3u"
+xmltv = "epg.xml"
+channels_json = "channels.json"

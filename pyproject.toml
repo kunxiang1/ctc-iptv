@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctc-iptv"
+version = "0.1.0"
+description = "中国电信 IPTV 认证 / 频道列表 / EPG / 回放 / 保活工具（零依赖）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ctc-iptv contributors" }]
+keywords = ["iptv", "china-telecom", "epg", "xmltv", "m3u", "catchup"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Homepage = "https://github.com/kunxiang1/ctc-iptv"
+
+[project.scripts]
+ctc-iptv = "ctc_iptv.cli:main"
+
+[tool.setuptools]
+packages = ["ctc_iptv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
